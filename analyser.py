@@ -2,8 +2,6 @@
 # Security Event Correlation Analyser
 # Project 003
 
-import io
-
 # Sample security events
 
 events = [
