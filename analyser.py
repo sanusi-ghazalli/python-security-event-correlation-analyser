@@ -43,14 +43,6 @@ for event in events_sorted:
 
 threshold = 3
 
-# Identify suspicious user-IP combinations
-
-suspicious_user_ips = []
-
-for key, attempts in failed_by_user_ip.items():
-    if attempts >= threshold:
-        suspicious_user_ips.append((key, attempts))
-
 # Count failed login attempts before each successful login
 
 failed_attempts = {}
