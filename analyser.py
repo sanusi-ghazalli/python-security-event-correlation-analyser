@@ -2,28 +2,7 @@
 # Security Event Correlation Analyser
 # Project 003
 
-# Sample security events
-
-events = [
-    {"ip": "192.168.1.20", "user": "employee01", "event": "FAILED_LOGIN", "time": "10:01"},
-    {"ip": "192.168.1.20", "user": "employee01", "event": "FAILED_LOGIN", "time": "10:02"},
-    {"ip": "192.168.1.20", "user": "employee01", "event": "FAILED_LOGIN", "time": "10:03"},
-    {"ip": "192.168.1.20", "user": "employee01", "event": "FAILED_LOGIN", "time": "10:04"},
-    {"ip": "192.168.1.20", "user": "employee01", "event": "FAILED_LOGIN", "time": "10:05"},
-    {"ip": "192.168.1.30", "user": "employee01", "event": "FAILED_LOGIN", "time": "10:06"},
-    {"ip": "192.168.1.30", "user": "employee01", "event": "SUCCESS_LOGIN", "time": "10:07"},
-    {"ip": "192.168.1.40", "user": "employee02", "event": "FAILED_LOGIN", "time": "10:02"},
-    {"ip": "192.168.1.40", "user": "employee02", "event": "SUCCESS_LOGIN", "time": "10:04"},
-    {"ip": "192.168.1.40", "user": "employee02", "event": "FAILED_LOGIN", "time": "10:08"}
-]
-
-# Sort security events by time
-
-events_sorted = sorted(events, key=lambda event: event["time"])
-
-# Sort security events by time
-
-events_sorted = sorted(events, key=lambda event: event["time"])
+import io
 
 # Sample security events
 
@@ -43,22 +22,6 @@ events = [
 # Sort security events by time
 
 events_sorted = sorted(events, key=lambda event: event["time"])
-
-# Count failed login attempts by user and IP address
-
-failed_by_user_ip = {}
-
-for event in events_sorted:
-    username = event["user"]
-    ip = event["ip"]
-
-    if event["event"] == "FAILED_LOGIN":
-        key = (username, ip)
-
-        if key not in failed_by_user_ip:
-            failed_by_user_ip[key] = 0
-
-        failed_by_user_ip[key] += 1
 
 # Count failed login attempts by user and IP address
 
@@ -122,16 +85,6 @@ for username, sequences in failed_before_success.items():
             sequence_alert_users.add(username)
 
 # Correlate both detection methods
-
-ip_alert_users = {
-    username
-    for username, attempts in failed_by_user_ip.items()
-    if attempts >= threshold
-}
-
-combined_alert_users = ip_alert_users & sequence_alert_users
-
-# Correct IP alert users to contain usernames only
 
 ip_alert_users = {
     username
