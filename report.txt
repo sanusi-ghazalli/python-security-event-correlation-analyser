@@ -1,0 +1,44 @@
+=======================================================
+SECURITY EVENT CORRELATION REPORT
+=======================================================
+
+1. IP-BASED DETECTION
+-----------------------------------
+Employee: employee01
+Source IP: 192.168.1.20
+Failed attempts: 5
+Status: POTENTIALLY SUSPICIOUS
+
+Employee: employee02
+Source IP: 192.168.1.40
+Failed attempts: 2
+Status: BELOW ALERT THRESHOLD
+
+Employee: employee01
+Source IP: 192.168.1.30
+Failed attempts: 1
+Status: BELOW ALERT THRESHOLD
+
+
+2. FAILED ATTEMPTS BEFORE SUCCESS
+-----------------------------------
+Employee: employee02
+Sequence: 1
+Failed attempts: 1
+Status: BELOW ALERT THRESHOLD
+
+Employee: employee01
+Sequence: 1
+Failed attempts: 6
+Status: POTENTIALLY SUSPICIOUS
+
+
+3. CORRELATION SUMMARY
+-----------------------------------
+IP detection: {'employee01'}
+Sequence detection: {'employee01'}
+Both methods: {'employee01'}
+
+=======================================================
+END OF REPORT
+=======================================================
