@@ -1,4 +1,3 @@
-
 # Security Event Correlation Analyser
 # Project 003
 
@@ -88,12 +87,14 @@ combined_alert_users = ip_alert_users & sequence_alert_users
 
 # Generate security event correlation report
 
-print("=" * 55)
-print("SECURITY EVENT CORRELATION REPORT")
-print("=" * 55)
+report = []
 
-print("\n1. IP-BASED DETECTION")
-print("-" * 35)
+report.append("=" * 55)
+report.append("SECURITY EVENT CORRELATION REPORT")
+report.append("=" * 55)
+
+report.append("\n1. IP-BASED DETECTION")
+report.append("-" * 35)
 
 for (username, ip), attempts in failed_by_user_ip.items():
 
@@ -102,14 +103,14 @@ for (username, ip), attempts in failed_by_user_ip.items():
     else:
         status = "BELOW ALERT THRESHOLD"
 
-    print("Employee:", username)
-    print("Source IP:", ip)
-    print("Failed attempts:", attempts)
-    print("Status:", status)
-    print()
+    report.append(f"Employee: {username}")
+    report.append(f"Source IP: {ip}")
+    report.append(f"Failed attempts: {attempts}")
+    report.append(f"Status: {status}")
+    report.append("")
 
-print("\n2. FAILED ATTEMPTS BEFORE SUCCESS")
-print("-" * 35)
+report.append("\n2. FAILED ATTEMPTS BEFORE SUCCESS")
+report.append("-" * 35)
 
 for username, sequences in failed_before_success.items():
 
@@ -120,19 +121,32 @@ for username, sequences in failed_before_success.items():
         else:
             status = "BELOW ALERT THRESHOLD"
 
-        print("Employee:", username)
-        print("Sequence:", number)
-        print("Failed attempts:", attempts)
-        print("Status:", status)
-        print()
+        report.append(f"Employee: {username}")
+        report.append(f"Sequence: {number}")
+        report.append(f"Failed attempts: {attempts}")
+        report.append(f"Status: {status}")
+        report.append("")
 
-print("\n3. CORRELATION SUMMARY")
-print("-" * 35)
+report.append("\n3. CORRELATION SUMMARY")
+report.append("-" * 35)
 
-print("IP detection:", ip_alert_users)
-print("Sequence detection:", sequence_alert_users)
-print("Both methods:", combined_alert_users)
+report.append(f"IP detection: {ip_alert_users}")
+report.append(f"Sequence detection: {sequence_alert_users}")
+report.append(f"Both methods: {combined_alert_users}")
 
-print("\n" + "=" * 55)
-print("END OF REPORT")
-print("=" * 55)
+report.append("\n" + "=" * 55)
+report.append("END OF REPORT")
+report.append("=" * 55)
+
+# Convert report lines into one string
+report_text = "\n".join(report) + "\n"
+
+# Display report
+print(report_text)
+
+# Save report automatically
+with open("report.txt", "w") as file:
+    file.write(report_text)
+
+print("Report saved successfully to report.txt")
+
